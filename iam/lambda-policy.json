@@ -1,0 +1,35 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject"],
+      "Resource": "arn:aws:s3:::amir-img-source-<AWS_ACCOUNT_ID>-eu-north-1/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["s3:PutObject"],
+      "Resource": "arn:aws:s3:::amir-img-processed-<AWS_ACCOUNT_ID>-eu-north-1/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"],
+      "Resource": "arn:aws:sqs:eu-north-1:<AWS_ACCOUNT_ID>:image-processing-queue"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["dynamodb:PutItem"],
+      "Resource": "arn:aws:dynamodb:eu-north-1:<AWS_ACCOUNT_ID>:table/image-metadata"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["sns:Publish"],
+      "Resource": "arn:aws:sns:eu-north-1:<AWS_ACCOUNT_ID>:image-pipeline-alerts"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:eu-north-1:<AWS_ACCOUNT_ID>:log-group:/aws/lambda/image-processor*"
+    }
+  ]
+}

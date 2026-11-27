@@ -1,0 +1,15 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "Service": "s3.amazonaws.com" },
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:eu-north-1:<AWS_ACCOUNT_ID>:image-processing-queue",
+      "Condition": {
+        "ArnEquals": { "aws:SourceArn": "arn:aws:s3:::amir-img-source-<AWS_ACCOUNT_ID>-eu-north-1" },
+        "StringEquals": { "aws:SourceAccount": "<AWS_ACCOUNT_ID>" }
+      }
+    }
+  ]
+}
