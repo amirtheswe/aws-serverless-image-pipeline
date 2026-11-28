@@ -31,7 +31,7 @@ Event-driven serverless image processing pipeline built on AWS (`eu-north-1`). U
 
 ## Live Demo & Verified Output
 
-* **Live Processed Image (CloudFront HTTPS):** `https://d1zjowxr5wfwoh.cloudfront.net/resized/test-9b577cf1.jpg`
+* **Live Processed Image (CloudFront HTTPS):** `https://dkyi7otytjt1.cloudfront.net/resized/test-5b4defcb.jpg`
 * **Observed End-to-End Test (`test.jpg`):**
   * Input size: `67,952 bytes` (800x600 JPEG)
   * Output resized + watermarked: `38,430 bytes` (`resized/test-9b577cf1.jpg`)
